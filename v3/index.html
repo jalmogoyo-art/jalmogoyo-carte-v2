@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0c0a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Jalmogoyo – Menu v3</title>
+  <link rel="icon" href="./img/brand/icon-192.png">
+  <link rel="stylesheet" href="v3.css">
+</head>
+<body>
+
+  <!-- ============ WELCOME ============ -->
+  <section id="welcome" class="welcome" aria-label="Welcome">
+    <div class="welcome__slides" id="slides" aria-hidden="true"></div>
+    <div class="welcome__veil" aria-hidden="true"></div>
+    <div class="welcome__inner">
+      <img class="welcome__crane" src="./img/brand/crane-cream.png" alt="">
+      <img class="welcome__logo" src="./img/brand/logo.png" alt="Jalmogoyo – Restaurant coréen – 잘 먹어요">
+      <p class="welcome__kicker">잘 먹어요 · Bon appétit · Enjoy your meal · Guten Appetit</p>
+      <div class="welcome__langs" role="group" aria-label="Langue / Language">
+        <button class="lang-btn" data-lang="fr" lang="fr"><b>Français</b><small>Voir la carte</small></button>
+        <button class="lang-btn" data-lang="en" lang="en"><b>English</b><small>See the menu</small></button>
+        <button class="lang-btn" data-lang="de" lang="de"><b>Deutsch</b><small>Speisekarte</small></button>
+        <button class="lang-btn" data-lang="ko" lang="ko"><b>한국어</b><small>메뉴 보기</small></button>
+      </div>
+    </div>
+    <p class="welcome__hours" id="welcome-hours"></p>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app" hidden>
+    <aside class="rail">
+      <button class="rail__brand" data-act="welcome" aria-label="Accueil">
+        <img src="./img/brand/crane-cream.png" alt="">
+      </button>
+      <nav class="rail__nav" id="nav"></nav>
+    </aside>
+
+    <div class="stage">
+      <header class="topbar">
+        <div class="topbar__title" id="crumb"></div>
+        <div class="topbar__tools" id="tools"></div>
+        <div class="topbar__langs" id="langs"></div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+
+  <!-- ============ DISH SHEET ============ -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet__backdrop" data-act="close"></div>
+    <article class="sheet__card" role="dialog" aria-modal="true">
+      <div class="sheet__media" id="sheet-media"></div>
+      <div class="sheet__body" id="sheet-body"></div>
+      <button class="sheet__close" data-act="close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="sheet__step sheet__step--prev" data-act="step" data-step="-1" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="sheet__step sheet__step--next" data-act="step" data-step="1" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </article>
+  </div>
+
+  <!-- ============ PANELS (allergens, guide) ============ -->
+  <div class="panel" id="panel" hidden>
+    <div class="panel__backdrop" data-act="close-panel"></div>
+    <article class="panel__card" role="dialog" aria-modal="true" id="panel-card"></article>
+  </div>
+
+  <script src="./js/version.js"></script>
+  <script src="./js/menu-data.js"></script>
+  <script src="./js/schedule.js"></script>
+  <script src="v3.js"></script>
+</body>
+</html>
