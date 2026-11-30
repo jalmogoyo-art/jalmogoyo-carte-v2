@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="robots" content="noindex">
+  <title>Jalmogoyo – Carte v2 en mode kiosque</title>
+  <style>
+    :root { --black: #0b0b0b; --cream: #ddd6b5; --red: #e3141d; --line: #2a2a2a; --soft: #a9a38a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--black); color: var(--cream);
+      font-family: "Samsung Sans", "SamsungOne", Roboto, "Noto Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 18px; line-height: 1.55; -webkit-text-size-adjust: 100%;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+    .logo { display: block; width: min(260px, 60%); margin: 0 auto 8px; filter: invert(.88) sepia(.25); }
+    h1 { font-size: 26px; font-weight: 600; text-align: center; margin: 12px 0 6px; text-wrap: balance; }
+    .lead { text-align: center; color: var(--soft); margin: 0 0 28px; }
+    .ver { text-align: center; font-size: 14px; color: var(--soft); margin: 10px 0 0; }
+    h2 { font-size: 15px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin: 40px 0 12px; }
+    ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    ol li { counter-increment: step; position: relative; padding: 14px 0 14px 54px; border-top: 1px solid var(--line); }
+    ol li:first-child { border-top: 0; }
+    ol li::before {
+      content: counter(step); position: absolute; left: 0; top: 13px; width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--cream); display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    b { color: #fff; font-weight: 600; }
+    .note { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 14px; color: var(--soft); font-size: 16px; }
+    .note b { color: var(--cream); }
+    .warn { border-color: #6d1014; background: #1c0d0e; color: var(--cream); }
+    .qr { display: flex; justify-content: center; margin-top: 22px; }
+    .qr img { width: min(495px, 100%); height: auto; aspect-ratio: 1; border-radius: 12px; background: #fff; image-rendering: pixelated; }
+    ul { margin: 0; padding-left: 22px; }
+    ul li { margin: 6px 0; }
+    a { color: var(--cream); }
+    .print-only { display: none; }
+    @media print {
+      :root { --black: #fff; --cream: #111; --line: #c8c8c8; --soft: #444; }
+      body { background: #fff; color: #111; font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      .logo { filter: none; width: 200px; }
+      h1 { font-size: 18pt; }
+      h2 { margin-top: 22px; break-after: avoid; }
+      b { color: #000; }
+      a { color: #111; }
+      .note, .warn { background: #fff; border-color: #999; color: #222; }
+      ol li, ul li, .note, .qr { break-inside: avoid; }
+      .qr img { width: 105mm; }
+      .print-only { display: block; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <img class="logo" src="img/logo.png" alt="Jalmogoyo – Restaurant coréen">
+  <h1>Mode kiosque : la tablette ne montre que la carte</h1>
+  <p class="lead">Application « Jalmogoyo Carte » (carte v2). À faire une seule fois par tablette, au tout premier allumage.</p>
+
+  <h2>Ce que fait le mode kiosque</h2>
+  <ul>
+    <li>Quand on allume la tablette, la <b>carte s’affiche toute seule</b>, sans écran de verrouillage.</li>
+    <li>Le client <b>ne peut pas sortir de la carte</b> : pas de bouton Accueil, pas d’autres applications, pas de paramètres, pas de notifications.</li>
+    <li>Le personnel retrouve toute la tablette avec un <b>geste caché et un code</b>.</li>
+    <li>La carte se <b>met à jour toute seule</b> par le Wi-Fi (prix, plats), toujours quand l’écran d’accueil est affiché, jamais pendant qu’un client la lit.
+      Sans Wi-Fi, la tablette montre la dernière carte chargée.</li>
+  </ul>
+
+  <div class="note warn">
+    <b>À savoir avant de commencer.</b> Le mode kiosque ne peut s’installer que sur une tablette <b>neuve, jamais configurée</b>,
+    ou <b>réinitialisée</b> (Paramètres → Gestion globale → Réinitialisation → Réinitialiser toutes les données — tout ce qui est
+    sur la tablette est effacé). Faites d’abord l’essai sur <b>une seule tablette</b>.
+  </div>
+
+  <h2>Mise en place</h2>
+  <ol>
+    <li>Allumez la tablette. Restez sur le <b>tout premier écran</b> (« Bienvenue »), sans toucher « Démarrer ».</li>
+    <li>Touchez <b>6 fois de suite</b> une zone vide de cet écran. Un lecteur de QR code s’ouvre
+      (si la tablette demande d’abord le Wi-Fi, connectez-la).</li>
+    <li>Scannez le <b>QR code ci-dessous</b>, affiché sur un téléphone, un ordinateur ou la fiche imprimée.</li>
+    <li>Connectez la tablette au <b>Wi-Fi</b> du restaurant quand elle le demande, puis acceptez les écrans suivants.
+      Elle indique qu’elle est « gérée » ou qu’elle « appartient à votre organisation » : c’est normal, c’est ce qui permet le verrouillage.</li>
+    <li>Passez les étapes facultatives (compte Google, compte Samsung…).</li>
+    <li>La carte s’affiche et vous demande de <b>choisir un code administrateur</b> (4 à 8 chiffres). Notez-le.</li>
+  </ol>
+
+  <div class="qr"><img src="img/qr-kiosque.svg" alt="QR code de mise en place du mode kiosque"></div>
+  <p class="ver">Ce QR code ne se scanne que depuis l’écran « Bienvenue » d’une tablette Android. Il ne contient aucun mot de passe.</p>
+
+  <h2>Au quotidien</h2>
+  <ol>
+    <li><b>Accéder à la tablette (personnel)</b> : touchez <b>5 fois rapidement le coin en haut à droite</b> de l’écran,
+      saisissez le code, puis « Déverrouiller ». L’écran d’accueil Samsung habituel revient.</li>
+    <li><b>Revenir à la carte verrouillée</b> : ouvrez l’application <b>Jalmogoyo Carte</b>. La tablette est de nouveau bloquée sur la carte.</li>
+    <li><b>Changer le code</b> : même geste, saisissez le code actuel, puis « Changer le code ».</li>
+    <li><b>Éteindre la tablette</b> : appui long sur la touche latérale (ou touche latérale + volume bas), puis « Éteindre ».</li>
+  </ol>
+  <div class="note">
+    <b>Code oublié ?</b> Il n’existe pas de code de secours. Il faut réinitialiser la tablette depuis le mode de récupération
+    Samsung (tablette éteinte : touches volume haut + latérale), puis refaire la mise en place.
+  </div>
+  <div class="note">
+    <b>Retirer le mode kiosque</b> : déverrouillez la tablette avec le code, puis réinitialisez-la depuis les paramètres.
+  </div>
+  <div class="note">
+    <b>Tablette déjà en mode kiosque avec la première version (« Jalmogoyo Menu »)</b> : une tablette ne peut avoir qu’une seule
+    application de kiosque. Pour passer à la carte v2, déverrouillez-la avec son code, réinitialisez-la, puis refaites la mise en place ci-dessus.
+  </div>
+  <p class="ver print-only">Cette fiche est à jour sur : jalmogoyo-art.github.io/jalmogoyo-carte-v2/kiosque.html</p>
+</main>
+</body>
+</html>

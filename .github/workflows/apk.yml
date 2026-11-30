@@ -1,0 +1,56 @@
+name: Application Android (APK)
+
+# Builds the "Jalmogoyo Carte" app for the tablets and publishes it as the latest release.
+# The menu itself is not in the app: the tablets show the online version (index.html on this
+# site), so a change of price or dish never needs a new APK. A new APK is only built when the
+# Android app changes, or on demand (Actions → Application Android (APK) → Run workflow).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/apk.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    name: Build and publish the APK
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline copy of the menu (used only if the tablet has never been online)
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html android/app/src/main/assets/
+          cp -r photos android/app/src/main/assets/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build APK
+        working-directory: android
+        run: gradle --no-daemon assembleRelease -PversionCode=$((100 + GITHUB_RUN_NUMBER))
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk jalmogoyo-carte.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jalmogoyo-carte-apk
+          path: jalmogoyo-carte.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BUILD=$((100 + GITHUB_RUN_NUMBER))
+          gh release create "v2.$BUILD" jalmogoyo-carte.apk \
+            --target "$GITHUB_SHA" --latest \
+            --title "Jalmogoyo Carte 2.$BUILD" \
+            --notes "Application pour tablette Android (carte v2). Mise en place en mode kiosque : https://jalmogoyo-art.github.io/jalmogoyo-carte-v2/kiosque.html"
